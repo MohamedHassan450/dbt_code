@@ -1,0 +1,9 @@
+first i write it git bash terminal
+1-uv init
+2-uv sync 'to git .venv folder'
+3-source .venv/Scripts/acivate 'to acivate'
+4-uv add dbt
+5-dbt init --project-name analytics --skip-profile-setup
+6-to setup duckdb go to course video 59:00:00
+7-go to main gitignore and add .vscode
+8-to clean data go to course video 1:18:00
