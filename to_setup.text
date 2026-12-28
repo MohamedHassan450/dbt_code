@@ -7,3 +7,14 @@ first i write it git bash terminal
 6-to setup duckdb go to course video 59:00:00
 7-go to main gitignore and add .vscode
 8-to clean data go to course video 1:18:00
+
+#	Command	                What it does
+1	dbt init	            Creates a new project (once).
+2	dbt debug	            Checks the setup and database connection.
+3	dbt seed	            Loads CSV files into tables.
+4	dbt compile	            Turns Jinja into plain SQL without building models.
+5	dbt run	                Builds the models.
+6   dbt build	            Runs models, tests, seeds and snapshots together, in dependency order.
+7   dbt test	            Runs your data tests, such as not_null and unique.
+8	dbt docs generate	    Creates the documentation site.
+9	dbt docs serve	        Opens the docs locally in your browser after generating them.

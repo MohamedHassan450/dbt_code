@@ -1,0 +1,77 @@
+sources:
+  - name: raw
+    tables:
+      - name: job_postings
+        description: One row per job posting per scrape, raw from the pipeline.
+        config:
+          meta:
+            external_location: "read_parquet('../data/raw/raw_job_postings_*.parquet', union_by_name=true)"
+
+models:
+  - name: job_postings
+    description: Job postings collected from scrapes, one row per job posting per scrape.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: Identifier of the job posting.
+      - name: job_title
+        description: Title of the advertised job.
+      - name: company_name
+        description: Company that is hiring.
+      - name: job_location
+        description: Location of the job.
+      - name: job_via
+        description: Platform the posting was published through (e.g. Lever).
+      - name: job_schedule_type
+        description: Schedule type, such as full-time or part-time.
+      - name: job_work_from_home
+        description: Whether the job allows working from home.
+      - name: search_date
+        description: Date the search was run.
+      - name: search_term
+        description: Keyword used to find the job (e.g. Data Analyst).
+
+  - name: job_per_month
+    description: Number of job postings per role per month, one row per month and role.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: First day of the month the postings belong to.
+      - name: role
+        description: Job role, such as Data Analyst.
+      - name: postings
+        description: Count of job postings for that role in that month
+
+  - name: top_locations
+    description: Total job postings per location, used to find the locations with the most postings.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: Location as given in the posting. "Anywhere" is not a physical place and usually means remote.
+      - name: total_posts
+        description: Number of job postings for that location..
+
+  - name: monthly_summary
+    description: Monthly summary of job postings
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Year and month of the summary
+      - name: total_postings
+        description: All postings in that month
+      - name: remote_postings
+        description: Total remote jobs
+      - name: pct_remote
+        description: Share of the month's postings flagged remote 
