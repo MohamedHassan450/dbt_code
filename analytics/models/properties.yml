@@ -19,6 +19,8 @@ models:
         description: Identifier of the job posting.
       - name: job_title
         description: Title of the advertised job.
+        data_tests:
+          - not_null
       - name: company_name
         description: Company that is hiring.
       - name: job_location
