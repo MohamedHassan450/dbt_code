@@ -1,3 +1,5 @@
+{{ config(materialized= 'table') }}
+
 SELECT
     job_location,
     COUNT(*) AS total_posts

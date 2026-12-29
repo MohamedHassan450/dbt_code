@@ -1,3 +1,5 @@
+{{ config(materialized= 'table') }}
+
 With totals AS
 (
     SELECT
